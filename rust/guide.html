@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build a subtitle cover bar in Rust, from zero</title><style>body{margin:0;font-family:"Segoe UI","Microsoft YaHei","Yu Gothic",sans-serif;line-height:1.75;background:#f6f7f9;color:#1f2430}
+.w{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.45rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 6px}
+.s{background:#fff;border:1px solid #e2e5ea;border-radius:12px;padding:14px 16px;margin:12px 0}
+pre{background:#1e2129;color:#e6e6e6;padding:12px;border-radius:8px;overflow:auto;font:13px/1.55 Consolas,monospace;tab-size:4}
+.t{border-left:4px solid #2f6fed;padding-left:10px;margin:8px 0 0}
+nav a{display:inline-block;margin:0 10px 4px 0;color:#2f6fed}.lang{position:sticky;top:0;background:#f6f7f9;padding:8px 0}
+.lang button{padding:5px 14px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:7px;cursor:pointer;margin-right:6px}
+.lang button.on{background:#2f6fed;color:#fff}</style></head><body><div class="w"><div class="lang"><button data-to="zh" onclick="L('zh')">中文</button><button data-to="ja" onclick="L('ja')">日本語</button><button data-to="en" onclick="L('en')">English</button></div><h1 data-l="zh">用 Rust 做字幕遮挡条：0 基础开发指南</h1><h1 data-l="ja">Rust で字幕かくしバーを作る：ゼロからの開発ガイド</h1><h1 data-l="en">Build a subtitle cover bar in Rust, from zero</h1><nav><a data-l="zh" href="#s1">1. 为什么用 Rust</a><a data-l="ja" href="#s1">1. なぜ Rust か</a><a data-l="en" href="#s1">1. Why Rust</a><a data-l="zh" href="#s2">2. 装 Rust，跑起来</a><a data-l="ja" href="#s2">2. Rust を入れて動かす</a><a data-l="en" href="#s2">2. Install Rust and run it</a><a data-l="zh" href="#s3">3. 项目说明书 Cargo.toml</a><a data-l="ja" href="#s3">3. Cargo.toml を読む</a><a data-l="en" href="#s3">3. The project file, Cargo.toml</a><a data-l="zh" href="#s4">4. 6 个够用的语法：变量和结构体</a><a data-l="ja" href="#s4">4. 文法：変数と構造体</a><a data-l="en" href="#s4">4. Variables and structs</a><a data-l="zh" href="#s5">5. match 和按语言选文字</a><a data-l="ja" href="#s5">5. match と言語の選択</a><a data-l="en" href="#s5">5. match, and choosing a language</a><a data-l="zh" href="#s6">6. 创建窗口和消息循环</a><a data-l="ja" href="#s6">6. ウィンドウとメッセージループ</a><a data-l="en" href="#s6">6. The window and the message loop</a><a data-l="zh" href="#s7">7. wndproc：程序的心脏</a><a data-l="ja" href="#s7">7. wndproc：心臓部</a><a data-l="en" href="#s7">7. wndproc, the heart</a><a data-l="zh" href="#s8">8. 右键菜单</a><a data-l="ja" href="#s8">8. 右クリックメニュー</a><a data-l="en" href="#s8">8. The right-click menu</a></nav><div class="s" id="s1"><h2 data-l="zh">1. 为什么用 Rust</h2><h2 data-l="ja">1. なぜ Rust か</h2><h2 data-l="en">1. Why Rust</h2><p data-l="zh">Rust 先把代码编译成 Windows 能直接运行的 exe，不需要解释器，所以只有几百 KB。很多内存错误在编译时就会被挡住。</p><p data-l="ja">Rust はコードを直接実行できる exe にコンパイルします。インタープリタが要らないので数百 KB です。多くのメモリのミスはコンパイル時に止められます。</p><p data-l="en">Rust compiles straight to a native exe with no interpreter, so it is only a few hundred KB, and many memory mistakes are caught at compile time.</p><p data-l="zh" class="t">动手试试: 整个程序在 src/main.rs 一个文件里。</p><p data-l="ja" class="t">やってみよう: プログラムは src/main.rs の1ファイルです。</p><p data-l="en" class="t">Try it: The whole program is in src/main.rs.</p></div><div class="s" id="s2"><h2 data-l="zh">2. 装 Rust，跑起来</h2><h2 data-l="ja">2. Rust を入れて動かす</h2><h2 data-l="en">2. Install Rust and run it</h2><p data-l="zh">到 rustup.rs 下载安装。cargo 是 Rust 的工具：编译、运行、下载别人的库都靠它。</p><p data-l="ja">rustup.rs からインストール。cargo はビルド・実行・ライブラリ取得をする道具です。</p><p data-l="en">Install from rustup.rs. cargo builds, runs and fetches libraries.</p><pre>cargo run              # build and run
+cargo build --release  # small, fast exe in target/release</pre><p data-l="zh" class="t">动手试试: 第一次编译要下载库，会慢一点。</p><p data-l="ja" class="t">やってみよう: 初回はライブラリの取得で少し時間がかかります。</p><p data-l="en" class="t">Try it: The first build downloads libraries, so it takes longer.</p></div><div class="s" id="s3"><h2 data-l="zh">3. 项目说明书 Cargo.toml</h2><h2 data-l="ja">3. Cargo.toml を読む</h2><h2 data-l="en">3. The project file, Cargo.toml</h2><p data-l="zh">写着名字、版本、用了哪些库(Rust 里叫 crate)。最下面几行是让 exe 变小的设置。</p><p data-l="ja">名前・バージョン・使うライブラリ(crate)を書きます。下の数行は exe を小さくする設定です。</p><p data-l="en">Name, version and the libraries (crates). The last lines make the exe small.</p><pre>[package]
+name = &quot;subtitle-blocker&quot;
+version = &quot;1.0.0&quot;
+edition = &quot;2021&quot;
+
+[[bin]]
+name = &quot;SubtitleBlocker&quot;
+path = &quot;src/main.rs&quot;
+
+[dependencies]
+windows-sys = { version = &quot;0.59&quot;, features = [
+    &quot;Win32_Foundation&quot;,
+    &quot;Win32_Graphics_Gdi&quot;,
+    &quot;Win32_System_LibraryLoader&quot;,
+    &quot;Win32_Globalization&quot;,
+    &quot;Win32_UI_WindowsAndMessaging&quot;,
+    &quot;Win32_UI_Input_KeyboardAndMouse&quot;,
+    &quot;Win32_UI_HiDpi&quot;,
+    &quot;Win32_UI_Shell&quot;,
+] }
+
+# 让 exe 尽量小
+[profile.release]
+opt-level = &quot;z&quot;
+lto = true
+codegen-units = 1
+panic = &quot;abort&quot;
+strip = true</pre><p data-l="zh" class="t">动手试试: 把 strip = true 去掉再编译，比较文件大小。</p><p data-l="ja" class="t">やってみよう: strip = true を外して大きさを比べます。</p><p data-l="en" class="t">Try it: Remove strip = true and compare the size.</p></div><div class="s" id="s4"><h2 data-l="zh">4. 6 个够用的语法：变量和结构体</h2><h2 data-l="ja">4. 文法：変数と構造体</h2><h2 data-l="en">4. Variables and structs</h2><p data-l="zh">变量默认不能改，要改得写 mut。struct 把相关的值打包在一起。u8 是 0~255 的小整数。</p><p data-l="ja">変数は標準で変更不可、変えるなら mut。struct は関連する値をまとめます。u8 は 0〜255 の整数です。</p><p data-l="en">Variables are immutable unless marked mut. A struct groups related values. u8 is an integer from 0 to 255.</p><pre>struct State {
+    color: u32,         // 条的颜色 (0x00BBGGRR)
+    alpha: u8,          // 不透明度 0~255
+    hover: bool,        // 鼠标是否在条上
+    peek: bool,         // 是否处于「露出字幕」状态
+    full: RECT,         // 露出字幕之前的位置和大小
+    first_until: u32,   // 刚启动时显示说明，到这个时刻为止
+    lang: u8,           // 0=中文 1=日语 2=英语
+}</pre><p data-l="zh" class="t">动手试试: 给 State 加一个字段，编译器会告诉你哪里还没填。</p><p data-l="ja" class="t">やってみよう: フィールドを足すと、未設定の場所をコンパイラが教えます。</p><p data-l="en" class="t">Try it: Add a field and the compiler points at every place that must fill it.</p></div><div class="s" id="s5"><h2 data-l="zh">5. match 和按语言选文字</h2><h2 data-l="ja">5. match と言語の選択</h2><h2 data-l="en">5. match, and choosing a language</h2><p data-l="zh">match 是更严格的 switch，必须处理所有情况，_ 代表「其它」。</p><p data-l="ja">match は厳しい switch。すべての場合を書く必要があり、_ は「その他」です。</p><p data-l="en">match is a strict switch: every case must be handled, and _ means &quot;anything else&quot;.</p><pre>            s.lang = match GetUserDefaultUILanguage() &amp; 0x3FF {
+                0x04 =&gt; 0,
+                0x11 =&gt; 1,
+                _ =&gt; 2,
+            };
+
+fn t(key: &amp;str, lang: u8) -&gt; &amp;&#x27;static str {
+    let v: [&amp;str; 3] = match key {
+        &quot;hint&quot; =&gt; [&quot;拖到字幕上　右下角拉大小　右键=设置　双击=露出字幕&quot;, &quot;字幕の上へドラッグ　右下で大きさ　右クリック=設定　ダブルクリック=字幕を見る&quot;, &quot;Drag over subtitles · resize at corner · right-click = menu · double-click = peek&quot;],
+        &quot;peek&quot; =&gt; [&quot;字幕显示中，双击这里盖回去&quot;, &quot;字幕を表示中。ダブルクリックで戻る&quot;, &quot;Subtitles visible. Double-click to cover again&quot;],
+        &quot;see&quot; =&gt; [&quot;露出字幕（双击）&quot;, &quot;字幕を見る（ダブルクリック）&quot;, &quot;Peek (double-click)&quot;],
+        &quot;solid&quot; =&gt; [&quot;不透明&quot;, &quot;不透明&quot;, &quot;Solid&quot;],
+        &quot;half&quot; =&gt; [&quot;半透明&quot;, &quot;半透明&quot;, &quot;Half transparent&quot;],
+        &quot;black&quot; =&gt; [&quot;黑色&quot;, &quot;黒&quot;, &quot;Black&quot;],
+        &quot;gray&quot; =&gt; [&quot;灰色&quot;, &quot;グレー&quot;, &quot;Gray&quot;],
+        &quot;white&quot; =&gt; [&quot;白色&quot;, &quot;白&quot;, &quot;White&quot;],
+        &quot;reset&quot; =&gt; [&quot;回到屏幕下方&quot;, &quot;画面の下へ戻す&quot;, &quot;Back to bottom&quot;],
+        &quot;quit&quot; =&gt; [&quot;关闭（Esc）&quot;, &quot;閉じる（Esc）&quot;, &quot;Close (Esc)&quot;],
+        &quot;guide&quot; =&gt; [&quot;开发指南（这个软件怎么做的）&quot;, &quot;開発ガイド（このソフトの作り方）&quot;, &quot;Developer guide (how it was made)&quot;],
+        _ =&gt; [&quot;&quot;, &quot;&quot;, &quot;&quot;],
+    };
+    v[lang as usize]
+}</pre><p data-l="zh" class="t">动手试试: 在 t() 里改一句文字，cargo run 看效果。</p><p data-l="ja" class="t">やってみよう: t() の文字を1つ変えて実行。</p><p data-l="en" class="t">Try it: Change one string in t() and run.</p></div><div class="s" id="s6"><h2 data-l="zh">6. 创建窗口和消息循环</h2><h2 data-l="ja">6. ウィンドウとメッセージループ</h2><h2 data-l="en">6. The window and the message loop</h2><p data-l="zh">登记窗口类型 → 创建窗口 → 一直等 Windows 发「消息」。unsafe 表示：调用系统接口时编译器帮不了检查，这段我自己负责。</p><p data-l="ja">ウィンドウの種類を登録 → 作成 → Windows からのメッセージを待ち続けます。unsafe は「ここは自分が責任を持つ」という印です。</p><p data-l="en">Register a window class, create the window, then wait for Windows to send messages. unsafe marks code the compiler cannot check for you.</p><pre>        let title = wide(&quot;Subtitle Blocker&quot;);
+        let hwnd = CreateWindowExW(
+            WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_APPWINDOW,
+            class.as_ptr(),
+            title.as_ptr(),
+            WS_POPUP | WS_THICKFRAME,
+            rect.left,
+            rect.top,
+            rect.right - rect.left,
+            rect.bottom - rect.top,
+            null_mut(),
+            null_mut(),
+            inst,
+            null(),
+        );
+        if hwnd.is_null() {
+            return;
+        }
+        let a = STATE.lock().unwrap().alpha;
+        apply_alpha(hwnd, a);
+        ShowWindow(hwnd, SW_SHOW);
+        SetForegroundWindow(hwnd);
+        SetTimer(hwnd, TIMER_ID, 200, None);
+
+        let mut m: MSG = std::mem::zeroed();
+        while GetMessageW(&amp;mut m, null_mut(), 0, 0) &gt; 0 {
+            TranslateMessage(&amp;m);
+            DispatchMessageW(&amp;m);</pre><p data-l="zh" class="t">动手试试: 把 WS_EX_TOPMOST 去掉，看看有什么不同。</p><p data-l="ja" class="t">やってみよう: WS_EX_TOPMOST を外すとどうなるか。</p><p data-l="en" class="t">Try it: Remove WS_EX_TOPMOST and see what changes.</p></div><div class="s" id="s7"><h2 data-l="zh">7. wndproc：程序的心脏</h2><h2 data-l="ja">7. wndproc：心臓部</h2><h2 data-l="en">7. wndproc, the heart</h2><p data-l="zh">拖动和改大小一行移动代码都没写：只要回答 Windows「这里是标题栏」或「这里是右下角」，它自己完成。</p><p data-l="ja">移動もサイズ変更も自分では書いていません。「ここはタイトルバー」「ここは右下」と答えるだけで Windows がやってくれます。</p><p data-l="en">We wrote no drag code at all: answer &quot;this is the title bar&quot; or &quot;this is the corner&quot; and Windows does the rest.</p><pre>        WM_NCHITTEST =&gt; {
+            let mut r: RECT = std::mem::zeroed();
+            GetWindowRect(hwnd, &amp;mut r);
+            if STATE.lock().unwrap().peek {
+                return HTCAPTION as LRESULT;
+            }
+            let (x, y) = (px - r.left, py - r.top);
+            let (w, h) = (r.right - r.left, r.bottom - r.top);
+            let grip = scale(hwnd, 26);
+            if x &gt; w - scale(hwnd, 32) &amp;&amp; y &lt; scale(hwnd, 28).min(h - scale(hwnd, 10)) {
+                HTCLIENT as LRESULT
+            } else if x &gt; w - grip &amp;&amp; y &gt; h - grip {
+                HTBOTTOMRIGHT as LRESULT
+            } else {
+                HTCAPTION as LRESULT
+            }
+        }</pre><p data-l="zh" class="t">动手试试: 把 26 改成 60，右下角区域变大。</p><p data-l="ja" class="t">やってみよう: 26 を 60 にすると角が広がります。</p><p data-l="en" class="t">Try it: Change 26 to 60 for a bigger corner.</p></div><div class="s" id="s8"><h2 data-l="zh">8. 右键菜单</h2><h2 data-l="ja">8. 右クリックメニュー</h2><h2 data-l="en">8. The right-click menu</h2><p data-l="zh">每一项有一个编号，点了哪个就返回哪个编号，再用 match 处理。想加一项：加常量、加文字、加处理，三步。</p><p data-l="ja">各項目に番号があり、選ばれた番号を match で処理します。追加は定数・文字・処理の3か所です。</p><p data-l="en">Each item has a number; the chosen number is handled with match. To add an item: a constant, a label and a branch.</p><pre>unsafe fn show_menu(hwnd: HWND, x: i32, y: i32) {
+    let lang = STATE.lock().unwrap().lang;
+    let menu = CreatePopupMenu();
+    let add = |id: usize, key: &amp;str| {
+        AppendMenuW(menu, MF_STRING, id, wide(t(key, lang)).as_ptr());
+    };
+    let line = || {
+        AppendMenuW(menu, MF_SEPARATOR, 0, null());
+    };
+    add(M_PEEK, &quot;see&quot;);
+    line();
+    add(M_SOLID, &quot;solid&quot;);
+    add(M_HALF, &quot;half&quot;);
+    line();
+    add(M_BLACK, &quot;black&quot;);
+    add(M_GRAY, &quot;gray&quot;);
+    add(M_WHITE, &quot;white&quot;);
+    line();
+    add(M_RESET, &quot;reset&quot;);
+    add(M_GUIDE, &quot;guide&quot;);
+    add(M_QUIT, &quot;quit&quot;);
+    SetForegroundWindow(hwnd);
+    let cmd = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, x, y, 0, hwnd, null()) as usize;
+    DestroyMenu(menu);
+    run_menu(hwnd, cmd);
+}</pre><p data-l="zh" class="t">动手试试: 试着加一项「更透明」(alpha = 150)。</p><p data-l="ja" class="t">やってみよう: 「もっと透明」(alpha = 150)を足してみよう。</p><p data-l="en" class="t">Try it: Add a &quot;more transparent&quot; item with alpha = 150.</p></div></div><script>function L(l){document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(function(e){e.style.display=e.dataset.l===l?'':'none'});
+document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.to===l)})}
+var n=(navigator.language||'en').slice(0,2);L(n==='zh'||n==='ja'?n:'en');</script></body></html>

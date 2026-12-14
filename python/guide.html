@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build a subtitle cover bar in Python, from zero</title><style>body{margin:0;font-family:"Segoe UI","Microsoft YaHei","Yu Gothic",sans-serif;line-height:1.75;background:#f6f7f9;color:#1f2430}
+.w{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.45rem;margin:8px 0}h2{font-size:1.1rem;margin:0 0 6px}
+.s{background:#fff;border:1px solid #e2e5ea;border-radius:12px;padding:14px 16px;margin:12px 0}
+pre{background:#1e2129;color:#e6e6e6;padding:12px;border-radius:8px;overflow:auto;font:13px/1.55 Consolas,monospace;tab-size:4}
+.t{border-left:4px solid #2f6fed;padding-left:10px;margin:8px 0 0}
+nav a{display:inline-block;margin:0 10px 4px 0;color:#2f6fed}.lang{position:sticky;top:0;background:#f6f7f9;padding:8px 0}
+.lang button{padding:5px 14px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:7px;cursor:pointer;margin-right:6px}
+.lang button.on{background:#2f6fed;color:#fff}</style></head><body><div class="w"><div class="lang"><button data-to="zh" onclick="L('zh')">中文</button><button data-to="ja" onclick="L('ja')">日本語</button><button data-to="en" onclick="L('en')">English</button></div><h1 data-l="zh">用 Python 做字幕遮挡条：0 基础开发指南</h1><h1 data-l="ja">Python で字幕かくしバーを作る：ゼロからの開発ガイド</h1><h1 data-l="en">Build a subtitle cover bar in Python, from zero</h1><nav><a data-l="zh" href="#s1">1. 这个软件是什么</a><a data-l="ja" href="#s1">1. このソフトは何か</a><a data-l="en" href="#s1">1. What we are building</a><a data-l="zh" href="#s2">2. 装 Python，跑起来</a><a data-l="ja" href="#s2">2. Python を入れて動かす</a><a data-l="en" href="#s2">2. Install Python and run it</a><a data-l="zh" href="#s3">3. 按系统语言换文字</a><a data-l="ja" href="#s3">3. システム言語で文字を切り替える</a><a data-l="en" href="#s3">3. Pick the language from Windows</a><a data-l="zh" href="#s4">4. 做出窗口</a><a data-l="ja" href="#s4">4. 画面を作る</a><a data-l="en" href="#s4">4. Make the window</a><a data-l="zh" href="#s5">5. 拖动和改大小</a><a data-l="ja" href="#s5">5. 移動とサイズ変更</a><a data-l="en" href="#s5">5. Drag and resize</a><a data-l="zh" href="#s6">6. 双击偷看一眼</a><a data-l="ja" href="#s6">6. ダブルクリックで少し見る</a><a data-l="en" href="#s6">6. Double-click to peek</a><a data-l="zh" href="#s7">7. 记住上次的位置</a><a data-l="ja" href="#s7">7. 位置を覚える</a><a data-l="en" href="#s7">7. Remember the last position</a><a data-l="zh" href="#s8">8. 打包成一个 exe</a><a data-l="ja" href="#s8">8. 1つの exe にする</a><a data-l="en" href="#s8">8. Package it as one exe</a></nav><div class="s" id="s1"><h2 data-l="zh">1. 这个软件是什么</h2><h2 data-l="ja">1. このソフトは何か</h2><h2 data-l="en">1. What we are building</h2><p data-l="zh">一条没有边框、永远在最上面的黑条。整个程序只有一个文件 blocker.py，只用 Python 自带的东西：tkinter 画窗口，ctypes 问 Windows 问题。</p><p data-l="ja">枠がなく、常に一番上に表示される黒いバーです。プログラムは blocker.py の1ファイルだけで、Python 標準のもの(tkinter で画面、ctypes で Windows に問い合わせ)だけを使います。</p><p data-l="en">A borderless black bar that stays on top. The whole program is one file, blocker.py, using only what ships with Python: tkinter for the window and ctypes to ask Windows questions.</p><p data-l="zh" class="t">动手试试: 下面每一步对照代码看，一次只看一步。</p><p data-l="ja" class="t">やってみよう: 一度に1ステップずつ、コードと見比べてください。</p><p data-l="en" class="t">Try it: Read one step at a time, next to the code.</p></div><div class="s" id="s2"><h2 data-l="zh">2. 装 Python，跑起来</h2><h2 data-l="ja">2. Python を入れて動かす</h2><h2 data-l="en">2. Install Python and run it</h2><p data-l="zh">到 python.org 下载 Python 3，安装时勾选「Add python.exe to PATH」。然后在放 blocker.py 的文件夹里打开命令行。</p><p data-l="ja">python.org から Python 3 を入れます。インストール時に「Add python.exe to PATH」にチェック。blocker.py のあるフォルダでコマンド画面を開きます。</p><p data-l="en">Get Python 3 from python.org and tick &quot;Add python.exe to PATH&quot;. Open a terminal in the folder that holds blocker.py.</p><pre>py blocker.py</pre><p data-l="zh" class="t">动手试试: 看到屏幕下方出现黑条就成功了。按 Esc 关掉。</p><p data-l="ja" class="t">やってみよう: 画面の下に黒いバーが出れば成功。Esc で閉じます。</p><p data-l="en" class="t">Try it: A black bar near the bottom means it works. Press Esc to close.</p></div><div class="s" id="s3"><h2 data-l="zh">3. 按系统语言换文字</h2><h2 data-l="ja">3. システム言語で文字を切り替える</h2><h2 data-l="en">3. Pick the language from Windows</h2><p data-l="zh">把三种语言的文字放在一个字典里。问 Windows 现在的界面语言，中文用中文，日语用日语，其它一律英语。</p><p data-l="ja">3言語の文字を辞書にまとめます。Windows の表示言語を調べ、中国語なら中国語、日本語なら日本語、それ以外は英語にします。</p><p data-l="en">Keep the three languages in one dictionary. Ask Windows for its display language: Chinese, Japanese, and English for everything else.</p><pre>def ui_lang():
+    &quot;&quot;&quot;Windows 界面语言：中文→zh，日语→ja，其它→en。&quot;&quot;&quot;
+    try:
+        primary = ctypes.windll.kernel32.GetUserDefaultUILanguage() &amp; 0x3FF   # 0x04=中文 0x11=日语
+    except Exception:
+        primary = {&quot;zh&quot;: 0x04, &quot;ja&quot;: 0x11}.get((locale.getdefaultlocale()[0] or &quot;&quot;)[:2], 0)
+    return {0x04: &quot;zh&quot;, 0x11: &quot;ja&quot;}.get(primary, &quot;en&quot;)
+
+
+LANG = ui_lang()</pre><p data-l="zh" class="t">动手试试: 把 en 里的 &quot;Black&quot; 改成别的词，系统是英语时菜单就变了。</p><p data-l="ja" class="t">やってみよう: en の &quot;Black&quot; を別の言葉に変えてみましょう。</p><p data-l="en" class="t">Try it: Change &quot;Black&quot; in the en entry and see the menu change.</p></div><div class="s" id="s4"><h2 data-l="zh">4. 做出窗口</h2><h2 data-l="ja">4. 画面を作る</h2><h2 data-l="en">4. Make the window</h2><p data-l="zh">overrideredirect(True) 去掉标题栏和边框；-topmost 让它永远在最上面；Canvas 是一块可以画字和线的画布。bind 表示「发生这个事就调用这个函数」。</p><p data-l="ja">overrideredirect(True) でタイトルバーと枠を消し、-topmost で常に手前にします。Canvas は文字や線を描く板。bind は「これが起きたらこの関数を呼ぶ」という指定です。</p><p data-l="en">overrideredirect(True) removes the title bar, -topmost keeps it above everything, Canvas is a surface to draw on, and bind means &quot;when this happens, call that function&quot;.</p><pre>class Bar:
+    def __init__(self):
+        self.r = tk.Tk()
+        self.r.title(&quot;Subtitle Blocker&quot;)
+        self.r.overrideredirect(True)
+        self.r.attributes(&quot;-topmost&quot;, True)
+        c = load()
+        self.color = c.get(&quot;color&quot;, &quot;#000000&quot;)
+        self.alpha = c.get(&quot;alpha&quot;, 1.0)
+        self.peeking = False
+        self.first = not c
+        self.geo = c.get(&quot;geo&quot;) if self.visible(c.get(&quot;geo&quot;)) else self.default_geo()
+        self.cv = tk.Canvas(self.r, bg=self.color, highlightthickness=0, cursor=&quot;fleur&quot;)
+        self.cv.pack(fill=&quot;both&quot;, expand=True)
+        self.apply()
+        self.cv.bind(&quot;&lt;Button-1&gt;&quot;, self.press)
+        self.cv.bind(&quot;&lt;B1-Motion&gt;&quot;, self.motion)
+        self.cv.bind(&quot;&lt;ButtonRelease-1&gt;&quot;, lambda e: self.save())
+        self.cv.bind(&quot;&lt;Double-Button-1&gt;&quot;, lambda e: self.peek())
+        self.cv.bind(&quot;&lt;Button-3&gt;&quot;, self.menu)
+        self.cv.bind(&quot;&lt;Motion&gt;&quot;, self.hover)
+        self.cv.bind(&quot;&lt;Enter&gt;&quot;, lambda e: self.draw(True))
+        self.cv.bind(&quot;&lt;Leave&gt;&quot;, lambda e: self.draw(False))
+        self.cv.bind(&quot;&lt;Configure&gt;&quot;, lambda e: self.draw(self.first))
+        self.r.bind(&quot;&lt;Escape&gt;&quot;, lambda e: self.quit())
+        self.r.after(100, self.r.focus_force)
+        if self.first:
+            self.r.after(9000, self.end_first)
+        self.keep_top()
+        self.r.mainloop()</pre><p data-l="zh" class="t">动手试试: 把 bg=self.color 换成 bg=&quot;red&quot; 运行一次。</p><p data-l="ja" class="t">やってみよう: bg=self.color を bg=&quot;red&quot; にして実行。</p><p data-l="en" class="t">Try it: Replace bg=self.color with bg=&quot;red&quot; and run.</p></div><div class="s" id="s5"><h2 data-l="zh">5. 拖动和改大小</h2><h2 data-l="ja">5. 移動とサイズ変更</h2><h2 data-l="en">5. Drag and resize</h2><p data-l="zh">按下鼠标时记住起点；鼠标移动时，算出移动了多少，改窗口的位置或大小。右下角算「改大小」，其它地方算「移动」。</p><p data-l="ja">マウスを押した位置を覚え、動いた分だけ位置か大きさを変えます。右下の角はサイズ変更、それ以外は移動です。</p><p data-l="en">Remember where the mouse went down, then change position or size by how far it moved. The lower right corner resizes; anywhere else moves.</p><pre>    def zone(self, e):
+        w, h = self.cv.winfo_width(), self.cv.winfo_height()
+        if e.x &gt; w - 32 and e.y &lt; 28:
+            return &quot;close&quot;
+        if e.x &gt; w - 26 and e.y &gt; h - 26:
+            return &quot;size&quot;
+        return &quot;move&quot;
+
+    def hover(self, e):
+        self.cv.configure(cursor={&quot;close&quot;: &quot;hand2&quot;, &quot;size&quot;: &quot;bottom_right_corner&quot;, &quot;move&quot;: &quot;fleur&quot;}[self.zone(e)])
+
+    def press(self, e):
+        z = self.zone(e)
+        if z == &quot;close&quot; and not self.peeking:
+            return self.quit()
+        self.drag = (z, e.x_root, e.y_root, self.r.winfo_x(), self.r.winfo_y(), self.r.winfo_width(), self.r.winfo_height())
+
+    def motion(self, e):
+        z, mx, my, x, y, w, h = self.drag
+        dx, dy = e.x_root - mx, e.y_root - my
+        if z == &quot;size&quot;:
+            w, h = max(MIN_W, w + dx), max(MIN_H, h + dy)
+        else:
+            x, y = x + dx, y + dy
+        self.r.geometry(f&quot;{w}x{h}+{x}+{y}&quot;)
+        if not self.peeking:
+            self.geo = [x, y, w, h]</pre><p data-l="zh" class="t">动手试试: 把右下角的 26 改成 60，拉大小的区域会变大。</p><p data-l="ja" class="t">やってみよう: 26 を 60 にすると、サイズ変更できる範囲が広がります。</p><p data-l="en" class="t">Try it: Change 26 to 60 and the resize corner gets bigger.</p></div><div class="s" id="s6"><h2 data-l="zh">6. 双击偷看一眼</h2><h2 data-l="ja">6. ダブルクリックで少し見る</h2><h2 data-l="en">6. Double-click to peek</h2><p data-l="zh">双击时把黑条缩成一小条挪到上面，字幕就露出来了；再双击回到原来的位置。</p><p data-l="ja">ダブルクリックでバーを小さくして上へ移し、字幕を見せます。もう一度で元に戻ります。</p><p data-l="en">Double-click shrinks the bar and moves it up so the subtitle shows; double-click again to restore.</p><pre>    def peek(self):
+        &quot;&quot;&quot;双击：缩成一小条让字幕露出来；再双击回到原来的大小和位置。&quot;&quot;&quot;
+        self.peeking = not self.peeking
+        x, y, w, h = self.geo
+        if self.peeking:
+            small = 30
+            self.r.geometry(f&quot;{min(w, 420)}x{small}+{x + (w - min(w, 420)) // 2}+{max(0, y - small - 6)}&quot;)
+            self.r.attributes(&quot;-alpha&quot;, 0.75)
+            self.cv.configure(bg=&quot;#222222&quot;)
+        else:
+            self.apply()
+        self.r.after(50, lambda: self.draw(False))</pre><p data-l="zh" class="t">动手试试: 把 small = 30 改成 10 试试。</p><p data-l="ja" class="t">やってみよう: small = 30 を 10 に。</p><p data-l="en" class="t">Try it: Try small = 10.</p></div><div class="s" id="s7"><h2 data-l="zh">7. 记住上次的位置</h2><h2 data-l="ja">7. 位置を覚える</h2><h2 data-l="en">7. Remember the last position</h2><p data-l="zh">关闭时把位置、颜色写进一个 JSON 文件，下次启动读回来。读写都包在 try 里，出错也不让程序崩掉。</p><p data-l="ja">閉じる時に位置と色を JSON ファイルに書き、次回読み込みます。失敗しても落ちないように try で囲みます。</p><p data-l="en">On close, write position and colour to a JSON file and read it back next time. try keeps a bad file from crashing the program.</p><pre>    def save(self):
+        try:
+            with open(CFG, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+                json.dump({&quot;geo&quot;: self.geo, &quot;color&quot;: self.color, &quot;alpha&quot;: self.alpha}, f)
+        except Exception:
+            pass</pre><p data-l="zh" class="t">动手试试: 运行一次再关掉，到 %APPDATA% 里打开 SubtitleBlocker.json 看看。</p><p data-l="ja" class="t">やってみよう: %APPDATA% の SubtitleBlocker.json を開いてみましょう。</p><p data-l="en" class="t">Try it: Run it, close it, then open SubtitleBlocker.json in %APPDATA%.</p></div><div class="s" id="s8"><h2 data-l="zh">8. 打包成一个 exe</h2><h2 data-l="ja">8. 1つの exe にする</h2><h2 data-l="en">8. Package it as one exe</h2><p data-l="zh">PyInstaller 把 Python 解释器和你的代码装进一个 exe，别人不用装 Python。代价是文件有 10 MB 左右。</p><p data-l="ja">PyInstaller は Python 本体とコードを1つの exe にまとめます。相手は Python 不要ですが、10 MB ほどになります。</p><p data-l="en">PyInstaller puts the Python interpreter and your code into one exe, so users need no Python. The price is about 10 MB.</p><pre>py -m pip install pyinstaller
+py -m PyInstaller --onefile --windowed --name SubtitleBlocker --icon subtitle.ico --add-data &quot;guide.html;.&quot; blocker.py</pre><p data-l="zh" class="t">动手试试: 生成的文件在 dist 文件夹里。</p><p data-l="ja" class="t">やってみよう: できたファイルは dist フォルダにあります。</p><p data-l="en" class="t">Try it: The result is in the dist folder.</p></div></div><script>function L(l){document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(function(e){e.style.display=e.dataset.l===l?'':'none'});
+document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.to===l)})}
+var n=(navigator.language||'en').slice(0,2);L(n==='zh'||n==='ja'?n:'en');</script></body></html>
